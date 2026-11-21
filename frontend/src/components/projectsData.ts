@@ -76,7 +76,8 @@ export const projects: ProjectEntry[] = [
     ],
     projectLinks: [
       {
-        href: "https://browseragents.net",
+        // href: "https://browseragents.net",
+        href: "http://intelligentbrowseragents.com", //! UPDATE WHEN HTTPS IS ENABLED!!
         label: "Check it out!"
       },
       {
