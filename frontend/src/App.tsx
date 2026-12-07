@@ -33,6 +33,7 @@ const routeTransition = {
   }
 } as const;
 
+// transition between pages of my portfolio
 function PageTransition({ children }: { children: React.ReactNode }) {
   return (
     <motion.div
