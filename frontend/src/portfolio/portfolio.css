@@ -1,0 +1,84 @@
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/jetbrains-mono';
+
+:root {
+  --bg: #141414;
+  --ink: #f0f0f4;
+  --surface: #242424;
+  --muted: #a0a0a0;
+  --blue: #168bff;
+  --red: #ff4545;
+  --orange: #ff9500;
+  --yellow: #ffdd00;
+  --green: #00d936;
+  --purple: #bf5af2;
+  --mono: "JetBrains Mono Variable", monospace;
+}
+.eg {
+  --gutter: clamp(22px, 6vw, 128px);
+  --safe: calc(86px + env(safe-area-inset-bottom, 0px));
+  background: var(--bg);
+  color: var(--ink);
+  font: 450 16px/1.5 "Inter Variable", sans-serif;
+  min-height: 100svh;
+}
+body:has(.eg) { background: var(--bg); }
+.eg :is(h1,h2,h3,p,figure) { margin: 0; }
+.eg button { background: none; border: 0; padding: 0; color: inherit; cursor: pointer; }
+.eg :focus-visible { scroll-margin-block: 90px; outline: 2px solid var(--ink); outline-offset: 4px; }
+.eg-view { overflow: clip; }
+.eg-wide { height: 100vh; }
+.eg-track { position: relative; }
+.eg-wide .eg-track { display: flex; height: 100%; }
+.eg [data-chapter] {
+  flex: 0 0 100%;
+  min-width: 0;
+  min-height: 100svh;
+  padding: 88px var(--gutter) var(--safe);
+  display: grid;
+  align-content: center;
+  grid-template-columns: minmax(0,1fr);
+}
+.eg-wide [data-chapter] { height: 100%; }
+.eg-dock {
+  display: flex;
+  position: fixed;
+  z-index: 10;
+  left: 50%;
+  bottom: calc(17px + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+}
+.eg-dock a { width: clamp(44px, 9vw, 50px); height: 50px; display: grid; place-items: center; position: relative; }
+.eg-dock span {
+  display: grid;
+  place-items: center;
+  background: var(--surface);
+  color: var(--accent);
+  border-radius: 50%;
+  width: 38px;
+  height: 38px;
+  transition: background 150ms, color 150ms, transform 170ms ease-out;
+  transform: var(--pull, none);
+}
+.eg-dock [aria-current] span { color: var(--bg); background: var(--accent); }
+.eg-dock small {
+  position: absolute;
+  bottom: 112%;
+  background: var(--surface);
+  padding: 5px 9px;
+  border-radius: 4px;
+  white-space: nowrap;
+  font: 12px var(--mono);
+  opacity: 0;
+  pointer-events: none;
+}
+.eg-dock a:focus-visible small { opacity: 1; }
+@media (hover: hover) { .eg-dock a:hover small { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .eg *, .eg *::before, .eg *::after { animation: none !important; transition: none !important; }
+}
+.eg-dock a:first-child small { left: 0; }
+.eg-dock a:last-child small { right: 0; }
+@media (max-width: 480px) {
+  .eg-dock a { width: 46px; }
+}

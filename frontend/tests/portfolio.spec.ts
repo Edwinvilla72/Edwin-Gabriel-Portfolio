@@ -1,0 +1,75 @@
+import { test, expect, type Page } from '@playwright/test'
+
+const current = (page: Page) => page.locator('.eg-dock [aria-current]')
+const dock = (page: Page, name: string) => page.locator('.eg-dock').getByLabel(name, { exact: true })
+
+test('scroll position drives the dock, profiles and tabs stay local', async ({ page }) => {
+  await page.goto('/')
+  await expect(page.locator('.pin-spacer')).toHaveCount(1)
+  await page.mouse.wheel(0, 1350)
+  await expect(current(page)).toHaveAccessibleName('About')
+  const position = await page.evaluate(() => scrollY)
+  await page.getByRole('button', { name: 'Education' }).click()
+  await expect(page.getByText('Learning by building.')).toBeVisible()
+  expect(await page.evaluate(() => scrollY)).toBe(position)
+  await page.getByText('See my education').click()
+  await expect(current(page)).toHaveAccessibleName('Journey')
+  await expect(page.getByRole('tab', { selected: true })).toHaveText('Education')
+  await page.getByRole('tab', { name: 'Education' }).press('ArrowLeft')
+  await expect(page.getByRole('tab', { selected: true })).toHaveText('Experience')
+  await page.goBack()
+  await expect(current(page)).toHaveAccessibleName('About')
+  await page.mouse.wheel(0, -1400)
+  await expect(current(page)).toHaveAccessibleName('Home')
+})
+
+test('project selection, details and return retain context', async ({ page }) => {
+  await page.goto('/#projects')
+  await expect(current(page)).toHaveAccessibleName('Projects')
+  const selected = page.locator('.eg-shelf [data-selected=true]')
+  await selected.press('ArrowRight')
+  await expect(selected).toHaveAccessibleName('SHADE')
+  await selected.press('Enter')
+  await expect(page).toHaveURL(/projects\/shade$/)
+  await dock(page, 'Gallery').click()
+  await expect(current(page)).toHaveAccessibleName('Gallery')
+  await dock(page, 'Back to projects').click()
+  await expect(current(page)).toHaveAccessibleName('Projects')
+  await expect(selected).toHaveAccessibleName('SHADE')
+  await expect(page.locator('.pin-spacer')).toHaveCount(1)
+})
+
+test('hover is independent of the active chapter and dragging does not open a project', async ({ page }) => {
+  await page.goto('/#projects')
+  await dock(page, 'Contact').hover()
+  await expect(current(page)).toHaveAccessibleName('Projects')
+  const cover = page.locator('.eg-shelf a').nth(2)
+  await cover.hover()
+  await expect(cover).toHaveAttribute('data-selected', 'true')
+  await page.mouse.down()
+  await page.mouse.move(150, 400, { steps: 8 })
+  await page.mouse.up()
+  await expect(page).toHaveURL(/#projects$/)
+  expect(await page.locator('.eg-shelf').evaluate(el => el.scrollLeft)).toBeGreaterThan(100)
+})
+
+for (const [width,height] of [[390,844],[844,390],[768,1024],[1280,800]]) {
+  test('vertical fallback ' + width + 'x' + height, async ({ page }) => {
+    await page.setViewportSize({ width, height })
+    if (width >= 960) await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.goto('/#projects')
+    await expect(current(page)).toHaveAccessibleName('Projects')
+    await expect(page.locator('.pin-spacer')).toHaveCount(0)
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
+    await dock(page, 'Contact').click()
+    await expect(current(page)).toHaveAccessibleName('Contact')
+    await expect(page.locator('a[href^="mailto:"]')).toBeInViewport()
+  })
+}
+
+test('legacy project links and writing still resolve', async ({ page }) => {
+  await page.goto('/projects?project=fitgame')
+  await expect(page.getByRole('heading', { name: 'FitGame' })).toBeVisible()
+  await page.goto('/blog/personal/nintendo-goal-origin')
+  await expect(page.getByText('Why Nintendo Became My Long-Term Goal').first()).toBeVisible()
+})

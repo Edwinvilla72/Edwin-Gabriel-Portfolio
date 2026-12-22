@@ -1,126 +1,31 @@
-import React, { useLayoutEffect } from "react";
-import { BrowserRouter as Router, Navigate, Route, Routes, useLocation, useParams } from 'react-router-dom';
-import { AnimatePresence, motion } from 'framer-motion';
+import React from 'react'
+import { BrowserRouter, Navigate, Route, Routes, useParams, useSearchParams } from 'react-router-dom'
+import './styles/styles.css'
+import Home from './portfolio/Home'
+import Project from './portfolio/Project'
+import { getProjectBySlug } from './components/projectsData'
 
-// styling
-import './App.css';
+const LegacyRoutes = React.lazy(() => import('./LegacyRoutes'))
 
-// pages
-import './styles/styles.css';
-import WiiMenuPage from './pages/WiiMenuPage'
-import AboutMePage from './pages/AboutMePage';
-import BlogPage from './pages/BlogPage'
-import PersonalBlogPage from "./pages/PersonalBlog";
-import ProfessionalBlogPage from "./pages/ProfessionalBlog";
-import PersonalBlogEntryPage from "./pages/PersonalBlogEntry";
-import ProfessionalBlogEntryPage from "./pages/ProfessionalBlogEntry";
-import ProjectsPage from "./pages/ProjectsPage";
-import ContactPage from "./pages/ContactPage";
-import InternshipPortfolioPage from "./pages/InternshipPortfolioPage";
-
-// other components 
-import Footer from "./components/Footer";
-import ChannelNavbar from "./components/ChannelNavbar";
-
-const routeTransition = {
-  initial: { opacity: 0, y: 18, scale: 0.992 },
-  animate: { opacity: 1, y: 0, scale: 1 },
-  exit: { opacity: 0, y: -14, scale: 0.996 },
-  transition: {
-    duration: 0.34,
-    ease: [0.22, 1, 0.36, 1]
-  }
-} as const;
-
-function PageTransition({ children }: { children: React.ReactNode }) {
-  return (
-    <motion.div
-      initial={routeTransition.initial}
-      animate={routeTransition.animate}
-      exit={routeTransition.exit}
-      transition={routeTransition.transition}
-      style={{ width: '100%' }}
-    >
-      {children}
-    </motion.div>
-  );
+function ProjectRoute() {
+  const { slug } = useParams()
+  const project = getProjectBySlug(slug ?? '')
+  return project ? <Project key={project.slug} project={project}/> : <Navigate replace to="/#projects"/>
 }
 
-function ProjectModalRedirect() {
-  const { slug } = useParams();
-
-  return <Navigate to={slug ? `/projects?project=${slug}` : "/projects"} replace />;
+function ProjectRedirect() {
+  const [search] = useSearchParams()
+  const project = getProjectBySlug(search.get('project') ?? '')
+  return <Navigate replace to={project ? '/projects/' + project.slug : '/#projects'}/>
 }
 
-function ScrollToTop() {
-  const location = useLocation();
-
-  useLayoutEffect(() => {
-    window.scrollTo({ top: 0, left: 0, behavior: "auto" });
-  }, [location.pathname, location.search]);
-
-  return null;
+export default function App() {
+  return <BrowserRouter>
+    <Routes>
+      <Route path="/" element={<Home/>}/>
+      <Route path="/projects" element={<ProjectRedirect/>}/>
+      <Route path="/projects/:slug" element={<ProjectRoute/>}/>
+      <Route path="*" element={<React.Suspense fallback={null}><LegacyRoutes/></React.Suspense>}/>
+    </Routes>
+  </BrowserRouter>
 }
-
-function AnimatedRoutes() {
-  const location = useLocation();
-
-  return (
-    <AnimatePresence mode="wait">
-      <Routes location={location} key={location.pathname}>
-        <Route path="/" element={<PageTransition><WiiMenuPage /></PageTransition>}/>
-        <Route path="/about" element={<PageTransition><AboutMePage /></PageTransition>} />
-        <Route path="/projects" element={<PageTransition><ProjectsPage /></PageTransition>} />
-        <Route path="/projects/:slug" element={<ProjectModalRedirect />} />
-        <Route
-          path="/internship-portfolio"
-          element={<PageTransition><InternshipPortfolioPage /></PageTransition>}
-        />
-        <Route path="/blog" element={<PageTransition><BlogPage /></PageTransition>} />
-        <Route
-          path="/blog/professional"
-          element={<PageTransition><ProfessionalBlogPage /></PageTransition>}
-        />
-        <Route
-          path="/blog/professional/:slug"
-          element={<PageTransition><ProfessionalBlogEntryPage /></PageTransition>}
-        />
-        <Route
-          path="/blog/personal"
-          element={<PageTransition><PersonalBlogPage /></PageTransition>}
-        />
-        <Route
-          path="/blog/personal/:slug"
-          element={<PageTransition><PersonalBlogEntryPage /></PageTransition>}
-        />
-        <Route path="/contact" element={<PageTransition><ContactPage /></PageTransition>} />
-
-      </Routes>
-    </AnimatePresence>
-  );
-}
-
-function AppShell() {
-  const location = useLocation();
-  const hideFooter =
-    location.pathname.startsWith("/blog") || location.pathname === "/about";
-
-  return (
-    <>
-      <ScrollToTop />
-      <ChannelNavbar />
-      <AnimatedRoutes />
-      {hideFooter ? null : <Footer />}
-    </>
-  );
-}
-
-function App() {
-  return (
-    <Router>
-      <AppShell />
-    </Router>
-  );
-}
-
-export default App;

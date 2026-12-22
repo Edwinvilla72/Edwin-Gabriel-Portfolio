@@ -1,19 +1,20 @@
+import financeLogin from "../../assets/optimized/finance-tracker_login.webp";
 // fitgame images
-import fitgame_dashboard from "../../assets/images/Projects/Fitgame_Dashboard.png";
-import fitgame_login from "../../assets/images/Projects/Fitgame_Login.png";
-import fitgame_weekly from "../../assets/images/Projects/Fitgame_Weekly.png";
+import fitgame_dashboard from "../../assets/optimized/Fitgame_Dashboard.webp";
+import fitgame_login from "../../assets/optimized/Fitgame_Login.webp";
+import fitgame_weekly from "../../assets/optimized/Fitgame_Weekly.webp";
 // personal portfolio images
-import personalPortfolio_projects from "../../assets/images/Projects/Personal-Portfolio_projects.png";
-import personalPortfolio_menu from "../../assets/images/Projects/Personal-Portfolio_menu.png";
+import personalPortfolio_projects from "../../assets/optimized/Personal-Portfolio_projects.webp";
+import personalPortfolio_menu from "../../assets/optimized/Personal-Portfolio_menu.webp";
 // Intelligent Browser Agent images
-import intelligentBrowserAgents_dashboard from "../../assets/images/Projects/Intelligent-Browser-Agents_dashboard.png";
+import intelligentBrowserAgents_dashboard from "../../assets/optimized/Intelligent-Browser-Agents_dashboard.webp";
 // SHADE images
-import shade_dashboard from "../../assets/images/Projects/SHADE_Dashboard.jpg";
+import shade_dashboard from "../../assets/optimized/SHADE_Dashboard.webp";
 // Oltre Foundry images
-import oltre_dashboard from "../../assets/images/Projects/Oltre-Foundry.jpg"
+import oltre_dashboard from "../../assets/optimized/Oltre-Foundry.webp"
 // knw images
-import knw_logo from "../../assets/images/Projects/knw_logo.png"
-import knw_eventReport from "../../assets/images/Projects/knw_event-report.png"
+import knw_logo from "../../assets/optimized/knw_logo.webp"
+import knw_eventReport from "../../assets/optimized/knw_event-report.webp"
 
 export type ProjectCategory = "academic" | "personal" | "professional";
 export type ProjectVisual = "abstract" | "image";
@@ -77,7 +78,7 @@ export const projects: ProjectEntry[] = [
     projectLinks: [
       {
         href: "https://browseragents.net",
-        label: "Check it out!"
+        label: "Live site"
       },
       {
         href: "https://github.com/Intelligent-Browser-Agents/Intelligent-Browser-Agents",
@@ -179,7 +180,8 @@ export const projects: ProjectEntry[] = [
   },
   {
     slug: "finance-tracker",
-    name: "Personal Finance Tracker",
+    name: "FamFin",
+    gallery: [{ src: financeLogin, alt: "Finance tracker sign-in screen" }],
     category: "personal",
     visual: "abstract",
     accent: "#78d59b",
@@ -229,16 +231,16 @@ export const projects: ProjectEntry[] = [
     type: "Frontend / Personal",
     timeline: "2025 - Present",
     description:
-      "Oooh, this project looks cool, you should probably check it out!",
-    stack: ["React", "Motion", "UI Systems"],
+      "My personal site, from a Wii-inspired channel menu to a horizontal story with a console-style project library.",
+    stack: ["React", "TypeScript", "GSAP", "CSS"],
     gallery: [
-      { src: personalPortfolio_projects, alt: "This projects page lol" },
-      { src: personalPortfolio_menu, alt: "This project's menu page." },
+      { src: personalPortfolio_projects, alt: "Previous portfolio project catalogue" },
+      { src: personalPortfolio_menu, alt: "Previous portfolio home menu" },
     ],
     projectLinks: [
       {
         href: "https://edwingabriel.com",
-        label: "Recursion!"
+        label: "Portfolio"
       }
     ]
   }
