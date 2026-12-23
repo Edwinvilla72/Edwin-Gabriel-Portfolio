@@ -5,7 +5,7 @@ import {
 import * as THREE from "three";
 import { useNavigate } from "react-router-dom";
 import "../styles/styles.css";
-import resumePdf from "../../assets/files/Edwin-Gabriel_Resume.pdf";
+import resumePdf from "../../assets/files/Edwin-Gabriel-Villanueva_Resume.pdf";
 import headshot from "../../assets/images/Me/Headshot.jpeg";
 
 // -- skills --  
@@ -42,8 +42,10 @@ import openai_logo from "../../assets/images/Skills/tools/openai.png";
 import sam_logo from "../../assets/images/Skills/tools/sam.svg";
 import manager_logo from "../../assets/images/Skills/tools/manager.png";
 
+// menu mode (3D still in development)
 type MenuMode = "2d" | "3d";
 
+// menu items
 type MenuItem = {
   id: string;
   title: string;
@@ -77,6 +79,7 @@ type SkillGroup = {
 
 type SkillsView = "motion" | "list";
 
+// DOCK - inspired by MacOS dock for users to select apps quickly
 type DockIcon = "folder" | "search" | "tray" | "settings" | "command" | "compass";
 
 type DockItem = {
@@ -245,7 +248,7 @@ const MenuDockButton = ({ item, active, onActiveChange, onHover }: MenuDockButto
     </motion.button>
   );
 };
-
+// STILL IN DEVELOPMENT ^
 
 const MENU_ITEMS: MenuItem[] = [
   {
@@ -1139,7 +1142,7 @@ const WiiMenu: React.FC = () => {
                 <button type="button" onClick={() => navigate("/contact")}>
                   Contact Me
                 </button>
-                <a className="dashboardResumeButton" href={resumePdf} download="Edwin-Gabriel_Resume.pdf">
+                <a className="dashboardResumeButton" href={resumePdf} download="Edwin-Gabriel-Villanueva_Resume.pdf">
                   Download resume
                 </a>
               </div>

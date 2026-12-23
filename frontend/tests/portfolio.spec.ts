@@ -18,7 +18,7 @@ test('scroll position drives the dock, profiles and tabs stay local', async ({ p
   await expect(current(page)).toHaveAccessibleName('Journey')
   await expect(page.locator('#journey').getByRole('tab', { selected: true })).toHaveText('Education')
   await page.getByRole('tab', { name: 'Education' }).press('ArrowLeft')
-  await expect(page.locator('#journey').getByRole('tab', { selected: true })).toHaveText('Experience')
+  await expect(page.locator('#journey').getByRole('tab', { selected: true })).toHaveText('Professional')
   await page.goBack()
   await expect(current(page)).toHaveAccessibleName('About')
   await page.mouse.wheel(0, -1400)

@@ -9,7 +9,7 @@ import walk from '../../assets/album/walk.webp'
 import sunglasses from '../../assets/album/sunglasses.webp'
 import electronics from '../../assets/album/electronics.webp'
 import childhood from '../../assets/optimized/lilMe.webp'
-import resume from '../../assets/files/Edwin-Gabriel_Resume.pdf'
+import resume from '../../assets/files/Edwin-Gabriel-Villanueva_Resume.pdf'
 
 export { headshot, resume }
 

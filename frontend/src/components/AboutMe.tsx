@@ -3,9 +3,6 @@ import { AnimatePresence, motion } from "framer-motion";
 import "../styles/styles.css";
 
 
-// TODO: ADD WORK-RELATED BACKGROUND WITH OPAQUE BLACK HUE TO EXPERIENCE SECTION (change text to white)
-
-
 /* ===== images ===== */
 // my beautiful face (three times)
 import meHeadshot from "../../assets/images/Me/Headshot.jpeg";
@@ -18,16 +15,16 @@ import ucfBg from "../../assets/images/Education/ucf-bg.jpg";
 import irscLogo from "../../assets/images/Education/IRSC_transparent_logo.webp";
 import irscBg from "../../assets/images/Education/IRSC_BG.png";
 
-// Work Experience (in the field)
+// Work Experience (in the field - sorry, Walgreens)
 import cptLogo from "../../assets/images/Experience/CPTLogo.svg";
 import cpt_bg from "../../assets/images/Experience/cpt_bg.jpg";
 import etpLogo from "../../assets/images/Experience/EtpLogo1.png";
 import etp_bg from "../../assets/images/Experience/etp-bg.jpg";
 
+// sections of experience
 type SectionId = "about" | "education" | "experience";
 type SchoolId = "ucf" | "irsc";
 type JobId = "cpt" | "etp";
-
 
 // about row type
 type AboutRow = {
