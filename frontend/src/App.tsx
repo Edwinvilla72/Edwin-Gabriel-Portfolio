@@ -17,6 +17,60 @@ function Writing() {
   const { section } = useParams()
   if (section && !['personal', 'professional'].includes(section)) return <Missing/>
   return <Blog key={pathname}/>
+// Edwin Villanueva
+import React, { useLayoutEffect } from "react";
+import { BrowserRouter as Router, Navigate, Route, Routes, useLocation, useParams } from 'react-router-dom';
+import { AnimatePresence, motion } from 'framer-motion';
+
+// styling
+import './App.css';
+
+// pages
+import './styles/styles.css';
+import WiiMenuPage from './pages/WiiMenuPage'
+import AboutMePage from './pages/AboutMePage';
+import BlogPage from './pages/BlogPage'
+import PersonalBlogPage from "./pages/PersonalBlog";
+import ProfessionalBlogPage from "./pages/ProfessionalBlog";
+import PersonalBlogEntryPage from "./pages/PersonalBlogEntry";
+import ProfessionalBlogEntryPage from "./pages/ProfessionalBlogEntry";
+import ProjectsPage from "./pages/ProjectsPage";
+import ContactPage from "./pages/ContactPage";
+import InternshipPortfolioPage from "./pages/InternshipPortfolioPage";
+
+// Navbar and Footer Components 
+import Footer from "./components/Footer";
+import ChannelNavbar from "./components/ChannelNavbar";
+
+const routeTransition = {
+  initial: { opacity: 0, y: 18, scale: 0.992 },
+  animate: { opacity: 1, y: 0, scale: 1 },
+  exit: { opacity: 0, y: -14, scale: 0.996 },
+  transition: {
+    duration: 0.34,
+    ease: [0.22, 1, 0.36, 1]
+  }
+} as const;
+
+// transition between pages of my portfolio
+function PageTransition({ children }: { children: React.ReactNode }) {
+  return (
+    <motion.div
+      initial={routeTransition.initial}
+      animate={routeTransition.animate}
+      exit={routeTransition.exit}
+      transition={routeTransition.transition}
+      style={{ width: '100%' }}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+function ProjectModalRedirect() {
+  const { slug } = useParams();
+
+  return <Navigate to={slug ? `/projects?project=${slug}` : "/projects"} replace />;
 }
 
 function ProjectRoute() {

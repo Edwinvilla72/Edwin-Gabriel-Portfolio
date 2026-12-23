@@ -108,6 +108,9 @@ export const projects: ProjectEntry[] = [
       {
         href: "https://browseragents.net",
         label: "Live site"
+        // href: "https://browseragents.net",
+        href: "http://intelligentbrowseragents.com", //! UPDATE WHEN HTTPS IS ENABLED!!
+        label: "Check it out!"
       },
       {
         href: "https://github.com/Intelligent-Browser-Agents/Intelligent-Browser-Agents",
@@ -237,6 +240,30 @@ export const projects: ProjectEntry[] = [
     stack: ["Python", "Agents", "Simulation"],
     gallery: [
       { src: oltre_dashboard, width: 1600, height: 810, alt: "Dashboard screen for Oltre Foundry" },
+      { src: oltre_dashboard, alt: "Dashboard screen for Oltre Foundry" },
+    ]
+  },
+  {
+    slug: "knw",
+    name: "knw.",
+    category: "professional",
+    visual: "abstract",
+    accent: "#ffb087",
+    visualLabel: "Audience signals",
+    type: "Analytics / Full Stack",
+    timeline: "2026 - Present",
+    description:
+      "Live-event analytics platform that turns audience attention and emotion signals into usable operator dashboards.",
+    stack: ["TypeScript", "AWS", "Next.js", "React", "Tailwind"],
+    gallery: [
+      { src: knw_logo, alt: "knw. Logo" },
+      { src: knw_eventReport, alt: "knw event report page." },
+    ],
+    projectLinks: [
+      {
+        href: "https://knw.net",
+        label: "Website"
+      }
     ]
   },
   {
