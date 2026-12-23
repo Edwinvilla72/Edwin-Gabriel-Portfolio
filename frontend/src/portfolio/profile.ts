@@ -52,12 +52,12 @@ export const profiles = [
 export const timelines = [
   [
     {
-      dates: 'Feb 2026 — Present', name: 'Entertainment Technology Partners', role: 'Full Stack Developer',
-      detail: 'I build React dashboards for knw. and process live event data with Next.js, AWS Lambda and DynamoDB so operators can track audience engagement.'
+      dates: 'Feb 2026 — Present', name: 'Entertainment Technology Partners', role: 'Full Stack Software Engineer',
+      detail: 'I am the sole developer of Savvy and KNW, which process live event data with Next.js, AWS Lambda and DynamoDB so operators can track audience engagement. I also build, maintain, and support 5 other internal applications, such as an account payables project, which has taught me Supabase, Azure, and Business Central.'
     },
     {
       dates: 'Jun 2025 — Feb 2026', name: 'Command Post Technologies', role: 'AI Software Engineering Intern',
-      detail: 'I integrated agent workflows and real-time dashboards for simulated environments using Python, FastAPI, JavaScript and PostgreSQL.'
+      detail: 'At Command Post Technologies, I built distributed autonomous agents for simulated environments using Python, FastAPI, JavaScript and PostgreSQL. I also worked on an internal recruitment platform and an AI penetration testing agent.'
     }
   ],
   [
