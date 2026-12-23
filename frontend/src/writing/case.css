@@ -1,0 +1,35 @@
+.case-study { max-width:1440px; margin:auto; }
+.case-study .pub-title { margin-top:18px; }
+.case-study nav { display:flex; flex-wrap:wrap; gap:24px; margin-bottom:42px; }
+.case-study > section { padding-block:7vh; }
+.case-study > section > header { padding:36px 0; border-top:1px solid var(--accent); }
+.case-study h2 { font-size:clamp(40px,6vw,96px); max-width:18ch; margin:18px 0; }
+.case-study h3 { font-size:clamp(28px,3vw,58px); margin:18px 0; }
+.case-study h4 { font-size:1.2em; margin:0 0 10px; letter-spacing:-.04em; }
+.case-study p, .case-study li { max-width:66ch; line-height:1.65; }
+.case-study :is(.internshipFacts,.internshipAtAGlance,.internshipReflectionColumns) { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:3vw; margin-bottom:44px; }
+.case-study :is(.internshipHighlightCard,.internshipFactRow,.internshipEmployerStop,.internshipCaseStudy,.internshipReflectionEntry) { background:none; color:inherit; border:none; border-radius:0; padding:16px 0; box-shadow:none; display:block; }
+.case-study article span, .case-study .internshipEmployerFlowHeader { display:block; color:var(--muted); margin-bottom:8px; }
+.case-study .internshipEmployerFlow { display:grid; grid-template-columns:1fr 1fr; gap:4vw; }
+.case-study .internshipEmployerStop { border-left:2px solid var(--accent); padding:0 20px; }
+.case-study .internshipEmployerStop p { color:var(--green); font:14px var(--mono); }
+.case-study .internshipCaseStudy { margin:64px 0; scroll-margin:32px; }
+.case-study .internshipCaseHeader { margin-bottom:32px; }
+.case-study .internshipCaseHeader h3 { width:fit-content; background:var(--green); color:var(--bg); padding:10px 20px; font-size:clamp(36px,5vw,82px); }
+.case-study .internshipCaseMeta { display:flex; flex-wrap:wrap; gap:12px; font:14px var(--mono); }
+.case-study .internshipVisualStrip { display:block; margin-bottom:48px; background:none; border:0; padding:0; }
+.case-study .internshipVisualMedia { border-radius:0; background:none; border:0; }
+.case-study .internshipVisualMedia img { display:block; width:min(100%,1100px); height:auto; max-height:75vh; object-fit:contain; }
+.case-study .internshipCaseBody { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:40px 5vw; }
+.case-study .internshipCaseBody section:last-child { grid-column:1/-1; }
+.case-study .case-list { padding-left:1.2em; }
+.case-study li::marker { color:var(--green); }
+.case-study .internshipReflectionEntry h3 { color:var(--green); }
+@supports (animation-timeline:view()) {
+  @media(prefers-reduced-motion:no-preference) {
+    .case-study .internshipVisualMedia img { animation: arrive both linear; animation-timeline:view(); animation-range:entry 0% entry 45%; }
+  }
+}
+@media(max-width:760px) {
+  .case-study :is(.internshipFacts,.internshipAtAGlance,.internshipReflectionColumns,.internshipCaseBody,.internshipEmployerFlow) { grid-template-columns:1fr; gap:22px; }
+}

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <title>Oltre Foundry</title>
+  <rect width="512" height="512" fill="#050608"/>
+  <defs>
+    <pattern id="code" width="150" height="36" patternUnits="userSpaceOnUse">
+      <g fill="#295541" font-family="monospace" font-size="13"><text y="13">4f 6c 74 72 65 20</text><text y="31" x="8">46 6f 75 6e 64 72 79</text></g>
+    </pattern>
+    <g id="mark" font-family="Consolas,monospace" font-weight="bold" font-size="100" text-anchor="middle" letter-spacing="-5"><text x="256" y="246">Oltre</text><text x="256" y="342">Foundry</text></g>
+  </defs>
+  <rect width="512" height="512" fill="url(#code)" opacity=".42"/>
+  <use href="#mark" fill="#e72f57" x="6" y="3"/>
+  <use href="#mark" fill="#41efcd" x="-5" y="-2"/>
+  <use href="#mark" fill="#f1f2ff"/>
+</svg>

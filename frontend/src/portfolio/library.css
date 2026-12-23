@@ -1,0 +1,221 @@
+@property --angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@keyframes turn {
+  to {
+    --angle: 360deg;
+  }
+}
+
+.eg-project {
+  --cover-radius: clamp(12px, 1.3vw, 24px);
+}
+
+.eg-library {
+  --size: clamp(160px, min(16.7vw, 29vh), 360px);
+  --cover-radius: calc(var(--size) * 0.08);
+  --ring-offset: 8px;
+}
+
+.eg-library-head,
+.eg-summary,
+.eg-library-head div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.eg-library .eg-library-head {
+  justify-content: flex-start;
+  margin-bottom: clamp(12px, 3vh, 38px);
+}
+
+.eg-avatar {
+  width: 48px;
+  height: 48px;
+  display: block;
+  overflow: hidden;
+  background: var(--ink);
+  border-radius: 50%;
+  transition: transform var(--hover) var(--ease), background var(--hover);
+}
+
+.eg-avatar:is(:hover, :focus-visible) {
+  transform: scale(1.08);
+  background: var(--orange);
+}
+
+.eg-avatar img {
+  width: 100%;
+  height: 100%;
+  transform: scale(1.18);
+  object-fit: contain;
+}
+
+.eg-player {
+  font-weight: 590;
+  letter-spacing: -.04em;
+  font-size: 18px;
+}
+
+.eg-summary .eg-meta {
+  color: var(--accent);
+}
+
+.eg-shelf {
+  display: flex;
+  gap: clamp(18px, 1.6vw, 32px);
+  position: relative;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  user-select: none;
+  margin-inline: -15px calc(-1 * var(--gutter));
+  padding: clamp(76px, 6vw, 108px) var(--gutter) 32px 15px;
+}
+
+.eg-shelf>a {
+  flex: none;
+  width: var(--size);
+  position: relative;
+  outline-offset: 10px;
+  border-radius: var(--cover-radius);
+}
+
+.eg-shelf strong {
+  position: absolute;
+  bottom: calc(100% + 18px);
+  left: 0;
+  width: 100%;
+  color: var(--ink);
+  animation: arrive var(--choice) var(--ease);
+  font-size: clamp(16px, min(1.7vw, 2.65vh), 29px);
+  letter-spacing: -.038em;
+  font-weight: 570;
+  line-height: 1.12;
+}
+
+.eg-shelf [data-selected=true]::before {
+  content: "";
+  position: absolute;
+  inset: calc(-1 * var(--ring-offset));
+  border-radius: calc(var(--cover-radius) + var(--ring-offset));
+  transform: scale(1.025);
+  background: #9665fc;
+  background: conic-gradient(from var(--angle), #9665fc, #fc67b7, #6c67ff, #67f1ff, #9665fc);
+  animation: turn 4.6s linear infinite, select-cover var(--choice) var(--ease);
+}
+
+.eg-shelf [data-selected=true] .eg-cover {
+  transform: scale(1.025);
+  outline: 3px solid var(--bg);
+}
+
+.eg-summary {
+  align-items: flex-start;
+  min-height: clamp(112px, 9vw, 158px);
+}
+
+.eg-summary .eg-link {
+  flex: none;
+  margin-top: 0;
+}
+
+.eg-summary p {
+  margin-top: 6px;
+  max-width: 63ch;
+}
+
+.eg-summary .eg-meta {
+  text-transform: capitalize;
+}
+
+.eg-cover {
+  position: relative;
+  border-radius: var(--cover-radius);
+  aspect-ratio: 1;
+  width: 100%;
+  display: grid;
+  place-items: center;
+  background: var(--accent);
+  color: var(--bg);
+  overflow: hidden;
+  isolation: isolate;
+  pointer-events: none;
+  transition: transform var(--choice) var(--ease);
+}
+
+.eg-cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.art-intelligent-browser-agents {
+  background: white;
+  padding: 10%;
+}
+
+@media (max-width: 680px) {
+  .eg-library {
+    --size: min(64vw, 260px);
+  }
+
+  .eg-player {
+    display: none;
+  }
+
+  .eg-library-head {
+    margin-bottom: 6px;
+  }
+
+  .eg-library .eg-library-head,
+  .eg-library .eg-library-head div {
+    gap: 4px;
+  }
+
+  .eg-summary {
+    display: grid;
+    min-height: 210px;
+  }
+
+  .eg-shelf {
+    scroll-snap-type: x proximity;
+    scroll-padding-left: 15px;
+  }
+
+  .eg-shelf a {
+    scroll-snap-align: start;
+  }
+}
+
+@media (max-width: 360px) {
+  .eg-library-head {
+    gap: 4px;
+  }
+}
+
+@keyframes select-cover {
+  from {
+    opacity: .35;
+    transform: scale(1);
+  }
+}
+
+.eg-summary>div {
+  animation: arrive var(--choice) var(--ease);
+}
+
+.eg-summary p {
+  text-wrap: pretty;
+}
+
+.eg-summary[data-project=knw] :is(.eg-meta, .eg-link),
+.eg-project[data-project=knw] :is(span.eg-meta, .eg-link) {
+  color: #7ba6ff;
+}

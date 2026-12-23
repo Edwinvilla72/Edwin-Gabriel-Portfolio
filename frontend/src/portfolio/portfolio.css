@@ -1,0 +1,245 @@
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/jetbrains-mono';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scrollbar-width: none;
+  scrollbar-gutter: auto;
+}
+
+html::-webkit-scrollbar,
+.eg-shelf::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+:root {
+  --bg: #141414;
+  --ink: #f0f0f4;
+  --surface: #242424;
+  --muted: #a0a0a0;
+  --knw: #2866ec;
+  --savvy: #ffce29;
+  --blue: #168bff;
+  --red: #ff4545;
+  --orange: #ff9500;
+  --yellow: #ffdd00;
+  --green: #00d936;
+  --purple: #bf5af2;
+  --mono: "JetBrains Mono Variable", monospace;
+}
+
+.eg {
+  --ease: cubic-bezier(.2, .75, .2, 1);
+  --hover: 210ms;
+  --line: 300ms;
+  --choice: 320ms;
+  --swap: 450ms;
+  --heading: 680ms;
+  --photo: 820ms;
+  --page: 400ms;
+  --gutter: clamp(22px, 6vw, 128px);
+  --dock-bottom: calc(62px + env(safe-area-inset-bottom, 0px));
+  --safe: calc(var(--dock-bottom) + 81px);
+  background: var(--bg);
+  color: var(--ink);
+  font: 450 16px/1.5 "Inter Variable", sans-serif;
+  min-height: 100svh;
+}
+
+body:has(.eg) {
+  background: var(--bg);
+}
+
+.eg :is(h1, h2, h3, p, figure) {
+  margin: 0;
+}
+
+.eg button {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  cursor: pointer;
+}
+
+.eg :focus-visible {
+  scroll-margin-block: 90px;
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+}
+
+.eg-view {
+  overflow: clip;
+}
+
+/* Keep the pinned chapter flush even when the browser changes scrollbar metrics. */
+.eg-wide {
+  height: 100vh;
+  min-width: 100vw;
+}
+
+.eg-track {
+  position: relative;
+}
+
+.eg-wide .eg-track {
+  display: flex;
+  height: 100%;
+}
+
+.eg [data-chapter] {
+  flex: 0 0 100%;
+  min-width: 0;
+  min-height: 100svh;
+  padding: 88px var(--gutter) var(--safe);
+  display: grid;
+  align-content: center;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.eg-wide [data-chapter] {
+  height: 100%;
+  overflow: clip;
+}
+
+.eg-dock {
+  display: flex;
+  position: fixed;
+  z-index: 10;
+  left: 50%;
+  bottom: var(--dock-bottom);
+  transform: translateX(-50%);
+}
+
+.eg-dock a {
+  width: clamp(44px, 15.5vw, 70px);
+  height: 70px;
+  display: grid;
+  place-items: center;
+  position: relative;
+}
+
+.eg-dock span {
+  display: grid;
+  place-items: center;
+  background: var(--surface);
+  color: var(--accent);
+  border-radius: 50%;
+  width: clamp(44px, 14vw, 56px);
+  aspect-ratio: 1;
+  transition: background var(--hover), color var(--hover), transform var(--choice) var(--ease);
+  transform: var(--pull, none);
+}
+
+.eg-dock [aria-current] span {
+  color: var(--bg);
+  background: var(--accent);
+}
+
+.eg-dock small {
+  position: absolute;
+  bottom: 112%;
+  background: var(--surface);
+  padding: 5px 9px;
+  border-radius: 4px;
+  white-space: nowrap;
+  font: 12px var(--mono);
+  opacity: 0;
+  transform: translateY(5px);
+  transition: opacity var(--hover), transform var(--hover) var(--ease);
+  pointer-events: none;
+}
+
+.eg-dock a:focus-visible small {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (hover: hover) {
+  .eg-dock a:hover small {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .eg *,
+  .eg *::before,
+  .eg *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+.eg-dock a:first-child small {
+  left: 0;
+}
+
+.eg-dock a:last-child small {
+  right: 0;
+}
+
+.eg :is(.eg-link, .eg-contact a) {
+  position: relative;
+}
+
+.eg :is(.eg-link, .eg-contact a, .eg-back, .eg-options button)::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -3px;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--line) var(--ease);
+}
+
+.eg :is(.eg-link, .eg-contact a, .eg-back, .eg-options button):is(:hover, :focus-visible)::after,
+.eg .eg-options button:is([aria-selected=true], [aria-pressed=true])::after {
+  transform: scaleX(1);
+}
+
+.eg .eg-options button:not([aria-selected=true], [aria-pressed=true])::after {
+  background: var(--muted);
+  height: 1px;
+}
+
+.eg-dock a:focus-visible {
+  border-radius: 50%;
+  outline-offset: 0;
+}
+
+.eg-dock a:focus-visible span {
+  transform: scale(1.09);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eg-dock a span {
+    transform: none !important;
+  }
+}

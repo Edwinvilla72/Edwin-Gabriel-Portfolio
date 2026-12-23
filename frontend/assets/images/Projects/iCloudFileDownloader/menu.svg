@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <title>iCloud File Downloader</title>
+  <rect width="512" height="512" fill="#0d79e5"/>
+  <path fill="#fff" d="M178 290h-15a70 70 0 0 1-3-140 99 99 0 0 1 195 18 61 61 0 1 1 1 122H178Z"/>
+  <path d="M256 155v104m-42-41 42 42 42-42" stroke="#0d79e5" stroke-width="21" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <g text-anchor="middle" font-family="Arial,sans-serif" fill="white" font-weight="bold" letter-spacing="-3">
+    <text x="256" y="378" font-size="74">iCloud</text>
+    <text x="256" y="435" font-size="54">File Downloader</text>
+  </g>
+</svg>

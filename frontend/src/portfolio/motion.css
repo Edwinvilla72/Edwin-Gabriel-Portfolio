@@ -1,0 +1,51 @@
+/* Classes latch once per chapter. Without the pinned track everything stays visible. */
+@media (prefers-reduced-motion: no-preference) {
+  .eg-wide :is(.eg-mask > *, .eg-library-head, .eg-options) {
+    transition: transform var(--heading) var(--ease), opacity var(--swap);
+  }
+  .eg-wide .eg-mask:nth-child(2) > * { transition-delay: 85ms; }
+  .eg-wide [data-chapter]:not(.has-heading) .eg-mask > * { transform: translateY(112%); }
+  .eg-wide [data-chapter]:not(.has-heading) :is(.eg-library-head,.eg-options) { opacity: 0; transform: translateY(16px); }
+
+  .eg-wide :is(.eg-portrait,.eg-photo)::before,
+  .eg-wide #personal .eg-split::before {
+    transform-origin: left;
+    transition: transform var(--photo) var(--ease);
+  }
+  .eg-wide [data-chapter]:not(.has-heading) .eg-portrait::before { transform: scaleX(.1); }
+  .eg-wide #personal:not(.has-heading) .eg-split::before { transform: scaleX(.28); }
+  .eg-wide #about:not(.has-heading) .eg-photo::before { transform: scaleX(.65); }
+  .eg-wide .eg-photo img, .eg-wide #personal figure { translate: var(--drift,0) 0; }
+  .eg-wide .eg-photo img { transition: opacity var(--swap) var(--ease),clip-path var(--photo) var(--ease); clip-path: inset(0); }
+  .eg-wide #about:not(.has-visual) .eg-photo img { clip-path: inset(0 100% 0 0); }
+  .eg-wide :is(.eg-portrait img,.eg-photo,.eg-shelf > a,.eg-history article,#personal figure) {
+    transition: clip-path var(--photo) var(--ease), opacity var(--swap), transform var(--heading) var(--ease);
+  }
+  .eg-wide .eg-portrait img { clip-path: inset(0); }
+  @keyframes lift-name { from { transform: translateY(112%); } }
+  @keyframes portrait-entry { from { clip-path: inset(0 0 100%); } }
+  .eg #home .eg-mask > * { animation: lift-name var(--heading) var(--ease) backwards; }
+  .eg #home .eg-mask em { animation-delay: 85ms; }
+  .eg #home .eg-portrait img { animation: portrait-entry var(--photo) var(--ease) 80ms backwards; }
+  .eg #home .eg-name p { animation: arrive var(--swap) var(--ease) 280ms backwards; }
+
+  .eg-wide [data-chapter]:not(.has-visual) :is(.eg-shelf > a,.eg-history article,#personal figure) { opacity: 0; transform: translate(24px,16px); }
+
+  .eg-wide #personal:not(.has-visual) figure { transform: rotate(-5deg) translateY(32px); }
+  .eg-wide #timeline::before { transition: transform var(--photo) var(--ease); }
+  .eg-wide #journey:not(.has-heading) #timeline::before { transform: scaleY(0); }
+  .eg-wide .eg-history article:nth-child(2) { transition-delay: 100ms; }
+  .eg-wide :is(.eg-name p,.eg-copy,.eg-link,.eg-summary,.eg-contact a,#personal p) {
+    transition: opacity var(--swap) var(--ease), transform var(--swap) var(--ease);
+  }
+  .eg-wide [data-chapter]:not(.has-copy) :is(.eg-name p,.eg-copy,.eg-link,.eg-summary,.eg-contact a,#personal p) {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  .eg-wide :is(.eg-contact div a, .eg-shelf > a):nth-child(2) { transition-delay: 45ms; }
+  .eg-wide :is(.eg-contact div a, .eg-shelf > a):nth-child(3) { transition-delay: 90ms; }
+  .eg-wide :is(.eg-contact div a, .eg-shelf > a):nth-child(4) { transition-delay: 135ms; }
+  .eg-wide :is(.eg-contact div a, .eg-shelf > a):nth-child(n+5) { transition-delay: 180ms; }
+  .eg-wide [data-chapter]:has(:focus-visible) * { transition-duration: 0s !important; transition-delay: 0s !important; }
+  .eg-wide [data-chapter] :focus-visible { animation: none !important; }
+}

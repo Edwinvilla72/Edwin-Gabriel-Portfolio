@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Edwin Gabriel · Object studies</title>
+<style>
+body{margin:0;background:#141414;color:#fafafa;font-family:'Inter Variable',sans-serif}
+main{height:100svh;display:grid;grid-template-rows:auto 1fr auto}
+header,footer{padding:3vmin 5vw;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+header{font:14px 'JetBrains Mono Variable',monospace;text-transform:uppercase}
+strong{font:900 2rem 'Inter Variable';letter-spacing:-.08em;text-transform:lowercase}
+span,strong{color:var(--ink)}
+section{position:relative;background:var(--ink)}
+canvas{position:absolute;width:100%;height:100%;touch-action:pan-y}
+h1{font-size:clamp(2.2rem,6vw,6rem);margin:0;letter-spacing:-.07em}
+p{margin:.5rem 0;color:#ccc}
+button{background:transparent;border:1px solid;color:white;font:inherit;font-size:2rem;width:64px;height:56px;cursor:pointer}
+button:hover,button:focus-visible{color:var(--ink)}
+</style></head>
+<body><main><header><strong>eg.</strong> Object studies <span role="status">Loading</span></header>
+<section><canvas aria-hidden="true"></canvas></section>
+<footer><div aria-live="polite"><h1></h1><p></p></div><nav aria-label="Browse objects">
+<button aria-label="Previous">←</button> <button aria-label="Next">→</button></nav></footer></main>
+<script type="module" src="./main.ts"></script></body></html>

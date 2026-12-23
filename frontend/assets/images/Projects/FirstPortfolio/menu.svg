@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <title>Edwin Gabriel · Original portfolio</title>
+  <rect width="512" height="512" fill="#041535"/>
+  <defs><pattern id="windows" width="14" height="22" patternUnits="userSpaceOnUse"><rect width="8" height="13" fill="#107cda"/></pattern></defs>
+  <path fill="url(#windows)" d="M0 512V360h56v-66h42v90h42v-42h42v68h84v-46h56v-42h42v54h42v-82h56v55h50v163Z"/>
+  <g transform="skewX(-11)" font-family="Arial,sans-serif" font-weight="bold" letter-spacing="-6" font-size="99" fill="white" text-anchor="middle">
+    <text x="288" y="158">Edwin</text><text x="307" y="249">Gabriel</text>
+    <path stroke="#22edea" stroke-width="12" d="M144 276h325"/>
+  </g>
+</svg>

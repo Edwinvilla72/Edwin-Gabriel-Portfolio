@@ -1,0 +1,25 @@
+.snippets { max-width:540px; }
+.snippets header { display:flex; align-items:baseline; justify-content:space-between; gap:8px; margin-bottom:12px; }
+.snippets header span, .song small { font:12px var(--mono); color:var(--muted); }
+.snippets header span { color:var(--accent); }
+.snippets ol { margin:0; padding:0; max-height:156px; overflow:auto; scrollbar-width:thin; scrollbar-color:var(--muted) transparent; }
+.song { display:grid; grid-template-columns:40px minmax(0,1.35fr) 1fr auto; align-items:center; gap:12px; min-height:52px; border-top:1px solid #414141; }
+.song-description { font-size:13px; line-height:1.4; color:var(--muted); overflow-wrap:anywhere; }
+.song-title { font-size:clamp(14px,1.15vw,18px); font-weight:550; line-height:1.25; overflow-wrap:anywhere; }
+.song > div { padding-block:5px; }
+.song[data-playing=true] .song-title, .song[data-playing=true] small { color:var(--accent); }
+.eg .song button { display:grid; place-items:center; width:40px; height:44px; color:var(--accent); }
+.eg .song button:hover, .eg .song button:focus-visible { color:var(--ink); outline-offset:-3px; }
+.song-seek { display:grid; position:relative; align-items:center; height:42px; }
+.song-seek::before,.song-seek span { position:absolute; width:100%; height:22px; content:""; background:#737373; mask:repeating-linear-gradient(90deg,black 0 3px,transparent 3px 6px);
+  clip-path:polygon(0 40%,8% 16%,12% 38%,20% 0,26% 32%,31% 15%,36% 41%,45% 21%,52% 38%,59% 5%,65% 25%,71% 0,80% 32%,85% 14%,91% 36%,96% 18%,100% 42%,100% 58%,96% 82%,91% 64%,85% 86%,80% 68%,71% 100%,65% 75%,59% 95%,52% 62%,45% 79%,36% 59%,31% 85%,26% 68%,20% 100%,12% 62%,8% 84%,0 60%); }
+.song-seek span { background:linear-gradient(to right,var(--accent) var(--elapsed),transparent var(--elapsed)); }
+.song-seek input { position:absolute; margin:0; width:100%; height:100%; opacity:0; cursor:pointer; }
+.song-seek:focus-within { outline:2px solid var(--ink); }
+.song small { min-width:4.2ch; text-align:right; }
+.song small[role=alert] { grid-column:3/-1; }
+@media(max-width:550px) {
+  .snippets ol { max-height:138px; }
+  .song { min-height:46px; gap:6px; grid-template-columns:38px minmax(0,1.6fr) 1fr auto; }
+  .snippets header span, .song small { font-size:11px; }
+}
