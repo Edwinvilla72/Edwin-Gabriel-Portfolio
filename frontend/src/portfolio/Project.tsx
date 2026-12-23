@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { ArrowLeft, ArrowUpRight, Images, Layers, Scan, Trophy } from 'lucide-react'
 import { type ProjectEntry } from '../components/projectsData'
 import { Dock, accent, type Destination } from './Dock'
-import { Cover, colors } from './Library'
+import { Cover, colors, ProfileAvatar } from './Library'
 import { useJourney } from './useJourney'
 import './project.css'
 
@@ -12,9 +12,16 @@ const notes: Record<string, { role?: string, engineering: string, result?: strin
     engineering: 'I managed a ten-person team and worked on full-stack development, interface design and the execution agent. Our browser agents extract information from the DOM and carry out a sequence of actions across web pages.',
     result: 'Intelligent Browser Agents was a finalist at the 2026 UCF Senior Design Showcase.'
   },
+  savvy: {
+    engineering: 'I designed the architecture for the entire system and specified the hardware it runs on. The dashboard follows each attendee across an event, so a presenter can replay a moment and see how individual reactions changed over time.',
+    result: 'I took the working prototype through full deployment with a client.'
+  },
+  oasim: {
+    engineering: 'I’m building OASim on my own. The first exercise asks you to predict where a cursor lands when it wraps around a terminal. Try the examples, then run your own solution against the tests.'
+  },
   knw: {
     role: 'Full Stack Developer at Entertainment Technology Partners',
-    engineering: 'Operators need to follow audience reactions during an event and review them afterward. I build React dashboards and reporting features, and work on Next.js services that process live event data with AWS Lambda and DynamoDB.'
+    engineering: 'I help lead the architecture and hardware decisions for knw. My work spans the React dashboards operators use during an event, the Next.js services behind them and the AWS Lambda and DynamoDB pipeline that supports reporting.'
   },
   shade: {
     role: 'AI Software Engineering Intern at Command Post Technologies',
@@ -53,8 +60,11 @@ export default function Project({ project }: { project: ProjectEntry }) {
     return () => { document.title = previous }
   }, [name])
 
-  return <main className="eg eg-project" style={accent(color)}>
-    <Link className="eg-back" to={back}><ArrowLeft size={18}/> Projects</Link>
+  return <main className="eg eg-project" data-project={slug} style={accent(color)}>
+    <header className="eg-case-header">
+      <ProfileAvatar/>
+      <Link className="eg-back" to={back}><ArrowLeft size={18}/> Project library</Link>
+    </header>
     <div ref={viewport}>
       <div ref={track}>
         <section id="overview">
@@ -74,12 +84,16 @@ export default function Project({ project }: { project: ProjectEntry }) {
         {note && <section id="engineering">
           <h2>Engineering<em>.</em></h2>
           <p>{note.engineering}</p>
+          {slug === 'knw' && <Link className="eg-link" to="/projects/savvy">Explore Savvy <ArrowUpRight size={18}/></Link>}
           {slug === 'oltrefoundry' && <Link className="eg-link" to="/projects/shade">Explore SHADE <ArrowUpRight size={18}/></Link>}
         </section>}
         {!!gallery?.length && <section id="gallery">
           <h2>Gallery<em>.</em></h2>
-          {gallery.map(image => <figure key={image.src}>
-            <a href={image.src}><img src={image.src} alt={image.alt} loading="lazy"/></a>
+          {gallery.map(image => <figure key={image.src} className={image.height > image.width ? 'portrait' : undefined}
+            style={{ '--image-ratio': image.width / image.height, '--image-width': image.width + 'px' } as React.CSSProperties}>
+            <a href={image.src} aria-label={'Open full size image of ' + image.alt}>
+              <img src={image.src} alt={image.alt} width={image.width} height={image.height} loading="lazy" decoding="async"/>
+            </a>
             <figcaption>{image.alt}</figcaption>
           </figure>)}
         </section>}

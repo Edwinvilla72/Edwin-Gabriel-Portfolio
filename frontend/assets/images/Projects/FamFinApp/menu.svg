@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <title>FamFinApp</title>
+  <rect width="512" height="512" fill="#f6f8fa"/>
+  <rect x="118" y="107" width="276" height="231" rx="30" fill="white" stroke="#162b33" stroke-width="14"/>
+  <path d="M119 163h274M185 83v46m142-46v46" stroke="#162b33" stroke-linecap="round" stroke-width="16"/>
+  <path d="M164 285l59-57 49 36 72-66m-52 0h52v50" stroke-width="20" stroke="#009962" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="256" y="432" font-family="Arial,sans-serif" font-size="78" font-weight="bold" letter-spacing="-5" text-anchor="middle" fill="#142832">Fam<tspan fill="#008552">Fin</tspan>App</text>
+</svg>

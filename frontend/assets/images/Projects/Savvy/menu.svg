@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <title>Savvy</title>
+  <rect width="512" height="512" fill="#12161f"/>
+  <g fill="none" stroke-width="10">
+    <path stroke="#ff5463" d="M44 116V44H116"/>
+    <path stroke="#569df9" d="M396 44H468V116"/>
+    <path stroke="#64f980" d="M44 396V468H116"/>
+    <path stroke="#ffdc49" d="M396 468H468V396"/>
+  </g>
+  <g fill="#eeeaf5" transform="translate(39 206)">
+    <path d="M72 27H45c-1-6-6-8-11-8-6 0-9 2-9 6 0 11 49 4 49 34 0 17-16 28-36 28C17 87 1 77 0 58h27c1 6 6 10 12 10 5 0 9-3 9-6 0-12-47-5-47-35C1 10 16 0 35 0 55 0 69 10 72 27Z"/>
+    <path fill-rule="evenodd" d="M140 2h27v83h-27v-9c-6 8-15 11-25 11-21 0-37-18-37-44S94 0 115 0c10 0 19 4 25 11ZM123 23a17 20 0 1 0 .01 0Z"/>
+    <path id="v" d="M172 2h29l15 53 16-53h29l-30 83h-30Z"/>
+    <use href="#v" x="85"/>
+    <path d="M342 2h30l17 48 16-48h29l-48 120h-29l17-40Z" transform="translate(-2)"/>
+    <circle cx="431" cy="75" r="11" fill="#ffce22"/>
+  </g>
+</svg>

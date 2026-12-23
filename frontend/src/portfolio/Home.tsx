@@ -6,6 +6,7 @@ import { Link } from 'react-router-dom'
 import { Intro, About, Journey, Personal, Contact } from './Chapters'
 import './portfolio.css'
 import './chapters.css'
+import './motion.css'
 
 export default function Home() {
   const { viewport, track, active } = useJourney()
@@ -13,7 +14,7 @@ export default function Home() {
   const content = [<Intro/>, <About choose={choose}/>, <Journey view={view} choose={choose}/>, <Library/>, <Personal/>, <Contact/>]
   const index = Math.max(0, chapters.findIndex(c => c.id === active))
   return <main className="eg">
-    <header className="eg-header" style={accent(chapters[index].color)}>
+    <header className="eg-header" hidden={active === 'projects'} style={accent(chapters[index].color)}>
       <Link to="/#home" aria-label="Edwin Gabriel home">eg<em>.</em></Link>
       <span className="eg-meta">{index === 0 ? 'Orlando, Florida' : chapters[index].label}</span>
     </header>

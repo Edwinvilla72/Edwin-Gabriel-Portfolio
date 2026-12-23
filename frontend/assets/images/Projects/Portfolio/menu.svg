@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <title>Edwin Gabriel · Portfolio</title>
+  <rect width="512" height="512" fill="#fcfcfe"/>
+  <defs><pattern id="stripes" patternTransform="rotate(45)" width="21" height="21" patternUnits="userSpaceOnUse"><rect width="5" height="21" fill="#eef0f5"/></pattern></defs>
+  <rect width="512" height="512" fill="url(#stripes)"/>
+  <path d="M0 0h512v18H0z" fill="#fd1328"/>
+  <g font-family="Arial,sans-serif" font-weight="bold" letter-spacing="-9" font-size="122" fill="#102642">
+    <text x="56" y="238">Edwin<tspan fill="#fa152b">.</tspan></text>
+    <text x="56" y="348" fill="#fa152b">Gabriel</text>
+  </g>
+</svg>

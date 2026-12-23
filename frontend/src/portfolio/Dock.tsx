@@ -36,7 +36,7 @@ export function Dock({ items, active }: { items: Destination[], active: string }
       <Link key={id} to={to} style={accent(color)} aria-label={label}
         aria-current={id === active ? 'location' : undefined}
         onPointerMove={magnet} onPointerLeave={e => e.currentTarget.style.removeProperty('--pull')}>
-        <span><Icon size={19} strokeWidth={2.3} aria-hidden /></span>
+        <span><Icon size={28} strokeWidth={2.3} aria-hidden /></span>
         <small aria-hidden>{label}</small>
       </Link>)}
   </nav>

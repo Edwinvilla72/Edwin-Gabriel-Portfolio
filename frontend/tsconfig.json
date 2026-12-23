@@ -4,5 +4,5 @@
     "jsx": "react-jsx", "types": ["vite/client"], "noEmit": true,
     "skipLibCheck": true, "strict": true
   },
-  "include": ["src"]
+  "include": ["src", "lab"]
 }

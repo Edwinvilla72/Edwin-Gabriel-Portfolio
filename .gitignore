@@ -15,3 +15,5 @@ dist/
 
 all-files.txt
 *.log
+*.sqlite*
+frontend/lab/public/models/

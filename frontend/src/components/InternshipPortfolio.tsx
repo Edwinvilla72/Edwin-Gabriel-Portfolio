@@ -1,10 +1,11 @@
-import React, { useEffect, useMemo, useRef, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
-import { useNavigate } from "react-router-dom";
-import knwEventReportImage from "../../assets/images/Projects/knw_event-report.png";
-import oltreFoundryImage from "../../assets/images/Projects/Oltre-Foundry.jpg";
-import shadeDashboardImage from "../../assets/images/Projects/SHADE_Dashboard.jpg";
-import "../styles/styles.css";
+import React from 'react'
+import { Link } from 'react-router-dom'
+import { Frame } from '../writing/Frame'
+import '../writing/case.css'
+import knwEventReportImage from "../../assets/optimized/knw_event-report.webp";
+import oltreFoundryImage from "../../assets/optimized/Oltre-Foundry.webp";
+import shadeDashboardImage from "../../assets/optimized/SHADE_Dashboard.webp";
+
 
 type DetailRow = {
   label: string;
@@ -48,11 +49,6 @@ type PortfolioSection = {
   cardTitle: string;
   cardSummary: string;
 };
-
-const modalTransition = {
-  duration: 0.24,
-  ease: [0.22, 1, 0.36, 1]
-} as const;
 
 const getProjectAnchorId = (index: number) => `internship-project-${index + 1}`;
 
@@ -325,7 +321,7 @@ const renderPortfolioSection = (sectionId: PortfolioSectionId) => {
             className={`internshipCaseStudy ${index % 2 === 1 ? "reverse" : ""}`}
           >
             <div className="internshipCaseHeader">
-              <p className="wiiEyebrow">{project.timeline}</p>
+              <p className="pub-meta">{project.timeline}</p>
               <h3>{project.title}</h3>
               <div className="internshipCaseMeta">
                 <span>{project.employer}</span>
@@ -338,7 +334,7 @@ const renderPortfolioSection = (sectionId: PortfolioSectionId) => {
               <span>Visual Documentation</span>
               {project.imageSrc ? (
                 <div className="internshipVisualMedia">
-                  <img src={project.imageSrc} alt={project.imageAlt ?? `${project.title} project visual`} />
+                  <img loading="lazy" src={project.imageSrc} alt={project.imageAlt ?? `${project.title} project visual`} />
                 </div>
               ) : null}
             </div>
@@ -354,7 +350,7 @@ const renderPortfolioSection = (sectionId: PortfolioSectionId) => {
               </section>
               <section>
                 <h4>What I worked on</h4>
-                <ul className="pageList">
+                <ul className="case-list">
                   {project.work.map((item) => (
                     <li key={item}>{item}</li>
                   ))}
@@ -362,7 +358,7 @@ const renderPortfolioSection = (sectionId: PortfolioSectionId) => {
               </section>
               <section>
                 <h4>Academic knowledge applied</h4>
-                <ul className="pageList">
+                <ul className="case-list">
                   {project.academics.map((item) => (
                     <li key={item}>{item}</li>
                   ))}
@@ -370,7 +366,7 @@ const renderPortfolioSection = (sectionId: PortfolioSectionId) => {
               </section>
               <section>
                 <h4>Results</h4>
-                <ul className="pageList">
+                <ul className="case-list">
                   {project.results.map((item) => (
                     <li key={item}>{item}</li>
                   ))}
@@ -387,7 +383,7 @@ const renderPortfolioSection = (sectionId: PortfolioSectionId) => {
     <div className="internshipReflectionStream">
       {portfolioProjects.map((project) => (
         <article key={`${project.title}-reflection`} className="internshipReflectionEntry">
-          <p className="wiiEyebrow">{project.title}</p>
+          <h3>{project.title}</h3>
           <div className="internshipReflectionColumns">
             <section>
               <h4>What I learned</h4>
@@ -408,197 +404,24 @@ const renderPortfolioSection = (sectionId: PortfolioSectionId) => {
   );
 };
 
-// const internshipHighlights = ["CPT -> ETP", "3 featured projects", "AI to full stack"];
 
-const InternshipPortfolio: React.FC = () => {
-  const navigate = useNavigate();
-  const [activeSectionId, setActiveSectionId] = useState<PortfolioSectionId | null>(null);
-  const modalBodyRef = useRef<HTMLDivElement | null>(null);
-
-  const activeSection = useMemo(
-    () => portfolioSections.find((section) => section.id === activeSectionId) ?? null,
-    [activeSectionId]
-  );
-
-  useEffect(() => {
-    if (!activeSection) {
-      return;
-    }
-
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        setActiveSectionId(null);
-      }
-    };
-
-    window.addEventListener("keydown", handleKeyDown);
-
-    return () => {
-      document.body.style.overflow = previousOverflow;
-      window.removeEventListener("keydown", handleKeyDown);
-    };
-  }, [activeSection]);
-
-  const scrollToProject = (projectIndex: number) => {
-    const container = modalBodyRef.current;
-
-    if (!container) {
-      return;
-    }
-
-    const target = container.querySelector<HTMLElement>(`#${getProjectAnchorId(projectIndex)}`);
-
-    if (!target) {
-      return;
-    }
-
-    const jumpBar = container.querySelector<HTMLElement>(".internshipProjectJumpBar");
-    const jumpBarOffset = jumpBar ? jumpBar.getBoundingClientRect().height + 20 : 20;
-    const containerRect = container.getBoundingClientRect();
-    const targetRect = target.getBoundingClientRect();
-    const nextScrollTop =
-      container.scrollTop + (targetRect.top - containerRect.top) - jumpBarOffset;
-
-    container.scrollTo({
-      top: Math.max(0, nextScrollTop),
-      behavior: "smooth"
-    });
-  };
-
-  return (
-    <div className="portfolioPageShell internshipPortfolioShell">
-      <div className="portfolioPageBackdrop internshipPortfolioBackdrop" />
-      <main className="portfolioPage internshipPortfolioPage">
-        <button type="button" className="pageBackButton" onClick={() => navigate("/")}>
-          Back to dashboard
-        </button>
-
-        <section className="internshipMasthead">
-          <div className="internshipMastheadCopy">
-            <p className="wiiEyebrow">Spring 2026 - ISD4947</p>
-            <h1>Portfolio Project</h1>
-          </div>
-          <p className="internshipMastheadLead">
-            A record of my internship work across Command Post Technologies and Entertainment
-            Technology Partners, covering AI systems, product design decisions, and full stack
-            engineering work completed during the course period.
-          </p>
-        </section>
-
-        <section className="internshipChannelSection">
-          <div className="internshipBandLabel">
-            <p className="wiiEyebrow">Portfolio Project Sections</p>
-            <h2>Portfolio Project Sections</h2>
-
-          </div>
-
-          <div className="channelGrid internshipChannelGrid" aria-label="Internship portfolio sections">
-            {portfolioSections.map((section) => (
-              <motion.button
-                key={section.id}
-                type="button"
-                className="channelCard internshipChannelButton"
-                onClick={() => setActiveSectionId(section.id)}
-                whileHover={{ y: -4 }}
-                whileTap={{ scale: 0.985 }}
-              >
-                <p>{section.label}</p>
-                <h3>{section.cardTitle}</h3>
-                <span>{section.cardSummary}</span>
-              </motion.button>
-            ))}
-          </div>
-        </section>
-
-        <section className="internshipExitCallout">
-          <div className="internshipExitCalloutCopy">
-            <p>
-              For more information about me, my professional experiences, or my projects,
-              please take a look at the rest of my website!
-            </p>
-          </div>
-
-          <motion.button
-            type="button"
-            className="pageBackButton internshipExitCalloutButton"
-            onClick={() => navigate("/")}
-            whileHover={{ y: -3 }}
-            whileTap={{ scale: 0.985 }}
-          >
-            Go to Main Menu
-          </motion.button>
-        </section>
-
-
-        <AnimatePresence>
-          {activeSection ? (
-            <>
-              <motion.button
-                type="button"
-                className="projectModalBackdrop"
-                aria-label="Close section details"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={modalTransition}
-                onClick={() => setActiveSectionId(null)}
-              />
-
-              <motion.section
-                className="projectModalShell internshipSectionModalShell"
-                role="dialog"
-                aria-modal="true"
-                aria-labelledby="internship-section-modal-title"
-                initial={{ opacity: 0, y: 18, scale: 0.98 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, y: 12, scale: 0.985 }}
-                transition={modalTransition}
-              >
-                <div className="internshipSectionModal">
-                  <header className="internshipSectionModalHeader">
-                    <div className="internshipSectionModalTitleGroup">
-                      <p className="wiiEyebrow">{activeSection.label}</p>
-                      <h2 id="internship-section-modal-title">{activeSection.title}</h2>
-                      <p className="internshipSectionModalLead">{activeSection.lead}</p>
-                    </div>
-                    <button
-                      type="button"
-                      className="projectModalCloseButton"
-                      onClick={() => setActiveSectionId(null)}
-                    >
-                      Close
-                    </button>
-                  </header>
-
-                  <div className="internshipSectionModalBody" ref={modalBodyRef}>
-                    {activeSection.id === "part-b" ? (
-                      <div className="internshipProjectJumpBar" aria-label="Jump to project">
-                        {portfolioProjects.map((project, index) => (
-                          <button
-                            key={`${project.title}-jump`}
-                            type="button"
-                            className="internshipProjectJumpButton"
-                            onClick={() => scrollToProject(index)}
-                          >
-                            {project.title}
-                          </button>
-                        ))}
-                      </div>
-                    ) : null}
-
-                    {renderPortfolioSection(activeSection.id)}
-                  </div>
-                </div>
-              </motion.section>
-            </>
-          ) : null}
-        </AnimatePresence>
-      </main>
+export default function InternshipPortfolio() {
+  return <Frame color="green" label="Journey" back="/#journey">
+    <div className="case-study">
+      <p className="pub-meta">Spring 2026 · ISD4947 · Portfolio Project</p>
+      <h1 className="pub-title">Where it <em>started.</em></h1>
+      <p className="deck">A record of my internship work across Command Post Technologies and Entertainment
+        Technology Partners, covering AI systems, product design decisions, and full stack
+        engineering work completed during the course period.</p>
+      <nav aria-label="Portfolio Project Sections">{portfolioSections.map(item =>
+        <a className="eg-link" href={'#'+item.id} key={item.id}>{item.label} / {item.cardTitle}</a>)}</nav>
+      {portfolioSections.map(item => <section key={item.id} id={item.id}>
+        <header><span className="pub-meta">{item.label}</span><h2>{item.title}</h2><p>{item.lead}</p></header>
+        {item.id === 'part-b' && <nav aria-label="Jump to project">{portfolioProjects.map((p,i) =>
+          <a className="eg-link" key={p.title} href={'#'+getProjectAnchorId(i)}>{p.title}</a>)}</nav>}
+        {renderPortfolioSection(item.id)}
+      </section>)}
+      <Link className="eg-link" to="/#journey">← Return to Journey</Link>
     </div>
-  );
-};
-
-export default InternshipPortfolio;
+  </Frame>
+}
